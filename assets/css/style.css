@@ -1,0 +1,667 @@
+/* =========================================
+   VITALCARE MEDICAL CENTRE
+   MAIN WEBSITE STYLESHEET
+========================================= */
+
+:root {
+    --navy: #103C50;
+    --deep: #075B5A;
+    --teal: #078F8B;
+    --aqua: #56C8BE;
+    --gold: #C6A15B;
+    --white: #FFFFFF;
+    --cream: #F5F8F6;
+    --text: #243C46;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 35, 43, 0.45),
+        transparent
+    );
+}
+
+/* LOGO PRESENTATION AREA */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 320px;
+    height: 100px;
+    padding: 7px 15px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+    transition: 0.3s ease;
+}
+
+.brand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 28px rgba(0, 0, 0, 0.22);
+}
+
+.brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+
+/* =========================================
+   HAMBURGER MENU BUTTON
+========================================= */
+
+.menu-toggle {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: rotate(5deg);
+}
+
+.menu-toggle span {
+    width: 23px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+
+/* =========================================
+   SLIDING MENU OVERLAY
+========================================= */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 24, 32, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   RIGHT SIDE MENU
+========================================= */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -430px;
+    width: 410px;
+    max-width: 88%;
+    height: 100vh;
+    height: 100dvh;
+    background: linear-gradient(
+        150deg,
+        #0C3F4D,
+        #075B5A 65%,
+        #063C43
+    );
+    z-index: 300;
+    padding: 45px 40px;
+    transition: right 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: -15px 0 50px rgba(0,0,0,0.2);
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.menu-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+}
+
+.menu-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.menu-heading h2 {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.menu-close {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    color: var(--white);
+    background: transparent;
+    font-size: 27px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-close:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   MENU LINKS
+========================================= */
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+.menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: rgba(255,255,255,0.82);
+    padding: 16px 5px;
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    transition: 0.3s ease;
+}
+
+.menu-links a span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    color: var(--white);
+    padding-left: 15px;
+}
+
+.menu-links a:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.menu-contact {
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.menu-contact p {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.menu-contact h3 {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 720px;
+    height: 100vh;
+    height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--navy);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+        opacity 1.5s ease,
+        transform 7s ease;
+}
+
+.hero-background.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* =========================================
+   HERO OVERLAY
+========================================= */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 35, 44, 0.92) 0%,
+        rgba(5, 55, 63, 0.78) 42%,
+        rgba(5, 48, 58, 0.30) 100%
+    );
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 780px;
+    margin-left: 10%;
+    padding-top: 85px;
+    animation: contentReveal 1.2s ease both;
+}
+
+.hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--aqua);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 27px;
+}
+
+.hero-tag span {
+    width: 35px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: clamp(43px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    color: var(--aqua);
+}
+
+.hero-content > p {
+    color: rgba(255,255,255,0.83);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 37px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: var(--gold);
+    color: #173B43;
+    padding: 17px 25px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.btn-primary span {
+    font-size: 20px;
+}
+
+.btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.7);
+    color: var(--white);
+    padding: 17px 25px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--deep);
+}
+
+
+/* =========================================
+   SLIDESHOW INDICATORS
+========================================= */
+
+.hero-indicators {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 55px;
+}
+
+.indicator {
+    width: 23px;
+    height: 4px;
+    border: none;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.indicator.active {
+    width: 55px;
+    background: var(--gold);
+}
+
+
+/* =========================================
+   HERO BOTTOM LABEL
+========================================= */
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    right: 7%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-bottom-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-bottom p {
+    color: rgba(255,255,255,0.8);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+    min-height: 65px;
+    padding: 18px 7%;
+    background: #083B46;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.footer-right {
+    color: var(--aqua);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .main-header {
+        padding: 12px 5%;
+    }
+
+    .brand {
+        width: 270px;
+        height: 85px;
+    }
+
+    .hero-content {
+        margin-left: 7%;
+        margin-right: 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 58px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .main-header {
+        height: 90px;
+        padding: 10px 5%;
+    }
+
+    .brand {
+        width: 205px;
+        height: 69px;
+        padding: 5px 9px;
+        border-radius: 6px;
+    }
+
+    .menu-toggle {
+        width: 47px;
+        height: 47px;
+    }
+
+    .hero-section {
+        min-height: 700px;
+        height: 100svh;
+    }
+
+    .hero-content {
+        margin: 0 6%;
+        padding-top: 65px;
+    }
+
+    .hero-tag {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(39px, 10vw, 52px);
+        letter-spacing: -0.5px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-top: 20px;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin-top: 28px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+        padding: 15px 19px;
+        font-size: 12px;
+    }
+
+    .hero-indicators {
+        margin-top: 35px;
+    }
+
+    .hero-bottom {
+        right: 6%;
+        bottom: 22px;
+    }
+
+    .hero-bottom p {
+        font-size: 8px;
+    }
+
+    .side-menu {
+        padding: 35px 25px;
+    }
+
+    .menu-heading h2 {
+        font-size: 22px;
+    }
+
+    .menu-links a {
+        padding: 14px 5px;
+        font-size: 14px;
+    }
+
+    .main-footer {
+        padding: 18px 5%;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

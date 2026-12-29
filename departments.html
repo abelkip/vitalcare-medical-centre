@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Departments | VitalCare Medical Centre</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .departments-page {
+            --deep: #07545A;
+            --darker: #04383D;
+            --green: #13858A;
+            --aqua: #DDEFEA;
+            --pale: #EDF6F3;
+            --gold: #C6A15B;
+            --text: #425F60;
+
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--pale);
+        }
+
+        /* HERO */
+
+        .departments-hero {
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            padding: 150px 8% 85px;
+
+            background:
+                linear-gradient(90deg, rgba(4,45,49,.93), rgba(4,56,61,.48)),
+                url('assets/images/corridor.jpg') center/cover no-repeat;
+        }
+
+        .departments-hero-content {
+            max-width: 720px;
+            color: #fff;
+        }
+
+        .departments-hero .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .departments-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .departments-hero p {
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 620px;
+            color: #E2F0ED;
+        }
+
+        /* INTRODUCTION */
+
+        .departments-intro {
+            max-width: 780px;
+            margin: auto;
+            padding: 75px 20px 45px;
+            text-align: center;
+        }
+
+        .departments-intro span {
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .departments-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            color: var(--deep);
+            margin: 13px 0;
+        }
+
+        .departments-intro p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* DEPARTMENT GRID */
+
+        .departments-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 25px 85px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .department-card {
+            background: var(--aqua);
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid rgba(7,84,90,.12);
+
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .department-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(4,56,61,.14);
+        }
+
+        .department-card img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .department-content {
+            padding: 25px;
+        }
+
+        .department-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--deep);
+            margin-bottom: 12px;
+        }
+
+        .department-content p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* CTA */
+
+        .departments-cta {
+            background: var(--darker);
+            padding: 65px 20px;
+            text-align: center;
+            color: #E7F2EF;
+        }
+
+        .departments-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 14px;
+        }
+
+        .departments-cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+        }
+
+        .departments-cta a {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--darker);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .departments-cta a:hover {
+            background: #E0C27D;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .departments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .departments-hero {
+                min-height: 400px;
+                padding: 130px 7% 65px;
+            }
+
+            .departments-grid {
+                grid-template-columns: 1fr;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .department-card img {
+                height: 220px;
+            }
+
+            .departments-intro {
+                padding-top: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="departments-page">
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+            <img src="assets/images/VitalCare Medical Centre Logo.png"
+                 alt="VitalCare Medical Centre Logo">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="sideMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <!-- MENU OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ORIGINAL VITALCARE SIDE MENU -->
+    <nav class="side-menu" id="sideMenu">
+
+        <div class="menu-heading">
+
+            <div>
+                <span class="menu-label">NAVIGATION</span>
+                <h2>Explore VitalCare</h2>
+            </div>
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close navigation menu">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">
+                <span>01</span> Home
+            </a>
+
+            <a href="about.html">
+                <span>02</span> About Us
+            </a>
+
+            <a href="services.html">
+                <span>03</span> Our Services
+            </a>
+
+            <a href="departments.html" class="active">
+                <span>04</span> Departments
+            </a>
+
+            <a href="doctors.html">
+                <span>05</span> Our Doctors
+            </a>
+
+            <a href="appointments.html">
+                <span>06</span> Appointments
+            </a>
+
+            <a href="contact.html">
+                <span>07</span> Contact Us
+            </a>
+
+        </div>
+
+        <div class="menu-contact">
+            <p>WE ARE HERE FOR YOU</p>
+            <h3>Compassionate Care.<br>Better Living.</h3>
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="departments-hero">
+
+        <div class="departments-hero-content">
+
+            <div class="eyebrow">Our Medical Departments</div>
+
+            <h1>Dedicated Departments. Connected Care.</h1>
+
+            <p>
+                Discover the different areas of healthcare that work
+                together to support patient wellbeing through
+                professional attention and compassionate service.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="departments-intro">
+
+        <span>Our Healthcare Units</span>
+
+        <h2>Working Together for Your Health</h2>
+
+        <p>
+            Our departments represent different areas of medical
+            attention, supporting patients through assessment,
+            diagnosis, treatment and continued care.
+        </p>
+
+    </section>
+
+    <!-- DEPARTMENTS GRID -->
+    <section class="departments-grid">
+
+        <article class="department-card">
+
+            <img src="assets/images/doctor-consultation.jpg"
+                 alt="Outpatient department">
+
+            <div class="department-content">
+                <h3>Outpatient Department</h3>
+
+                <p>
+                    Provides medical consultations, patient assessments
+                    and treatment guidance for individuals who visit
+                    the medical centre.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/patient-room.jpg"
+                 alt="Inpatient department">
+
+            <div class="department-content">
+                <h3>Inpatient Department</h3>
+
+                <p>
+                    Focuses on the care, observation and monitoring
+                    of patients who require admission and continued
+                    medical attention.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/laboratory.jpg"
+                 alt="Laboratory department">
+
+            <div class="department-content">
+                <h3>Laboratory Department</h3>
+
+                <p>
+                    Supports medical diagnosis through laboratory
+                    investigations and analysis of patient samples.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/pharmacy.jpg"
+                 alt="Pharmacy department">
+
+            <div class="department-content">
+                <h3>Pharmacy Department</h3>
+
+                <p>
+                    Supports medication management and provides
+                    guidance on the appropriate use of prescribed
+                    medicines.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/emergency.jpg"
+                 alt="Emergency department">
+
+            <div class="department-content">
+                <h3>Emergency Department</h3>
+
+                <p>
+                    Provides assessment and urgent medical attention
+                    for patients experiencing sudden illness or injury.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/ultrasound.jpg"
+                 alt="Radiology and imaging department">
+
+            <div class="department-content">
+                <h3>Radiology & Imaging</h3>
+
+                <p>
+                    Supports medical assessment through diagnostic
+                    imaging and ultrasound examinations.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/theatre.jpg"
+                 alt="Surgical theatre department">
+
+            <div class="department-content">
+                <h3>Surgical & Theatre Department</h3>
+
+                <p>
+                    Supports surgical procedures and theatre-related
+                    patient care where these facilities and services
+                    are available.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/nurse.jpg"
+                 alt="Nursing department">
+
+            <div class="department-content">
+                <h3>Nursing Department</h3>
+
+                <p>
+                    Provides patient support, monitoring, nursing
+                    attention and assistance throughout the healthcare
+                    journey.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="department-card">
+
+            <img src="assets/images/medical-team.jpg"
+                 alt="Maternal and child health department">
+
+            <div class="department-content">
+                <h3>Maternal & Child Health</h3>
+
+                <p>
+                    Supports the health and wellbeing of mothers
+                    and children through appropriate healthcare
+                    guidance and attention.
+                </p>
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="departments-cta">
+
+        <h2>Quality Care Begins Here</h2>
+
+        <p>
+            Our commitment is to make every patient feel supported,
+            respected and cared for. Contact VitalCare Medical Centre
+            to learn more about our healthcare services.
+        </p>
+
+        <a href="appointments.html">Book an Appointment</a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-left">
+            © 2026 VitalCare Medical Centre. All Rights Reserved.
+        </div>
+
+        <div class="footer-right">
+            Compassionate Care. Better Living.
+            <span class="footer-credit">
+                | Powered by
+                <a href="https://codebreaktechnologies.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Code-Break Technologies
+                </a>
+            </span>
+        </div>
+
+    </footer>
+
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

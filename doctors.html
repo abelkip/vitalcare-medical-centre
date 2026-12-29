@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Doctors | VitalCare Medical Centre</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .doctors-page {
+            --deep: #07545A;
+            --darker: #04383D;
+            --green: #13858A;
+            --aqua: #DDEFEA;
+            --pale: #EDF6F3;
+            --gold: #C6A15B;
+            --text: #425F60;
+
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--pale);
+        }
+
+        /* HERO */
+
+        .doctors-hero {
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            padding: 150px 8% 85px;
+
+            background:
+                linear-gradient(90deg, rgba(4,45,49,.93), rgba(4,56,61,.48)),
+                url('assets/images/medical-team.jpg') center/cover no-repeat;
+        }
+
+        .doctors-hero-content {
+            max-width: 720px;
+            color: #fff;
+        }
+
+        .doctors-hero .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .doctors-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .doctors-hero p {
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 620px;
+            color: #E2F0ED;
+        }
+
+        /* INTRODUCTION */
+
+        .doctors-intro {
+            max-width: 780px;
+            margin: auto;
+            padding: 75px 20px 45px;
+            text-align: center;
+        }
+
+        .doctors-intro span {
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .doctors-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            color: var(--deep);
+            margin: 13px 0;
+        }
+
+        .doctors-intro p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* DOCTOR PROFILES */
+
+        .doctors-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 25px 85px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .doctor-card {
+            background: var(--aqua);
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid rgba(7,84,90,.12);
+
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(4,56,61,.14);
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .doctor-content {
+            padding: 25px;
+        }
+
+        .doctor-content .doctor-label {
+            display: inline-block;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .doctor-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--deep);
+            margin-bottom: 10px;
+        }
+
+        .doctor-content p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* TEAM MESSAGE */
+
+        .team-message {
+            background: var(--aqua);
+            padding: 65px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .team-message img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .team-message-content span {
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .team-message-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep);
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 15px 0;
+        }
+
+        .team-message-content p {
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* CTA */
+
+        .doctors-cta {
+            background: var(--darker);
+            padding: 65px 20px;
+            text-align: center;
+            color: #E7F2EF;
+        }
+
+        .doctors-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 14px;
+        }
+
+        .doctors-cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+        }
+
+        .doctors-cta a {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--darker);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .doctors-cta a:hover {
+            background: #E0C27D;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-message {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .doctors-hero {
+                min-height: 400px;
+                padding: 130px 7% 65px;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .doctor-card img {
+                height: 330px;
+            }
+
+            .doctors-intro {
+                padding-top: 55px;
+            }
+
+            .team-message {
+                padding: 45px 20px;
+            }
+
+            .team-message img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="doctors-page">
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+            <img src="assets/images/VitalCare Medical Centre Logo.png"
+                 alt="VitalCare Medical Centre Logo">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="sideMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <!-- MENU OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ORIGINAL VITALCARE SIDE MENU -->
+    <nav class="side-menu" id="sideMenu">
+
+        <div class="menu-heading">
+
+            <div>
+                <span class="menu-label">NAVIGATION</span>
+                <h2>Explore VitalCare</h2>
+            </div>
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close navigation menu">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">
+                <span>01</span> Home
+            </a>
+
+            <a href="about.html">
+                <span>02</span> About Us
+            </a>
+
+            <a href="services.html">
+                <span>03</span> Our Services
+            </a>
+
+            <a href="departments.html">
+                <span>04</span> Departments
+            </a>
+
+            <a href="doctors.html" class="active">
+                <span>05</span> Our Doctors
+            </a>
+
+            <a href="appointments.html">
+                <span>06</span> Appointments
+            </a>
+
+            <a href="contact.html">
+                <span>07</span> Contact Us
+            </a>
+
+        </div>
+
+        <div class="menu-contact">
+            <p>WE ARE HERE FOR YOU</p>
+            <h3>Compassionate Care.<br>Better Living.</h3>
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="doctors-hero">
+
+        <div class="doctors-hero-content">
+
+            <div class="eyebrow">Meet Our Medical Team</div>
+
+            <h1>Dedicated Professionals. Compassionate Care.</h1>
+
+            <p>
+                Our healthcare team is committed to delivering
+                professional attention, understanding and
+                patient-centred care at every stage of your
+                healthcare journey.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="doctors-intro">
+
+        <span>Our People</span>
+
+        <h2>The Team Behind Your Care</h2>
+
+        <p>
+            Quality healthcare begins with dedicated professionals.
+            Our medical team works together to support patients
+            through compassionate attention and professional care.
+        </p>
+
+    </section>
+
+    <!-- DOCTOR PROFILES -->
+    <section class="doctors-grid">
+
+        <article class="doctor-card">
+
+            <img src="assets/images/doctor-1.jpg"
+                 alt="VitalCare medical doctor">
+
+            <div class="doctor-content">
+
+                <span class="doctor-label">Medical Team</span>
+
+                <h3>Doctor's Profile</h3>
+
+                <p>
+                    Dedicated to providing professional medical
+                    attention and supporting patient wellbeing.
+                </p>
+
+            </div>
+
+        </article>
+
+        <article class="doctor-card">
+
+            <img src="assets/images/doctor-2.jpg"
+                 alt="VitalCare medical practitioner">
+
+            <div class="doctor-content">
+
+                <span class="doctor-label">Medical Team</span>
+
+                <h3>Doctor's Profile</h3>
+
+                <p>
+                    Committed to patient-centred healthcare,
+                    medical assessment and compassionate service.
+                </p>
+
+            </div>
+
+        </article>
+
+        <article class="doctor-card">
+
+            <img src="assets/images/nurse.jpg"
+                 alt="VitalCare nursing professional">
+
+            <div class="doctor-content">
+
+                <span class="doctor-label">Nursing Team</span>
+
+                <h3>Nursing Professional</h3>
+
+                <p>
+                    Supporting patients through attentive nursing
+                    care, monitoring and assistance throughout
+                    their healthcare journey.
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- TEAM MESSAGE -->
+    <section class="team-message">
+
+        <img src="assets/images/medical-team.jpg"
+             alt="Healthcare professionals working together">
+
+        <div class="team-message-content">
+
+            <span>Our Commitment</span>
+
+            <h2>Healthcare With A Human Touch</h2>
+
+            <p>
+                At VitalCare Medical Centre, we believe every patient
+                deserves respect, understanding and compassionate care.
+            </p>
+
+            <p>
+                Our healthcare professionals work together with a
+                shared commitment to patient safety, professional
+                responsibility and improved wellbeing.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="doctors-cta">
+
+        <h2>Your Health Is Our Priority</h2>
+
+        <p>
+            Our team is here to support your healthcare needs.
+            Get in touch with VitalCare Medical Centre to arrange
+            your next consultation.
+        </p>
+
+        <a href="appointments.html">Book an Appointment</a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-left">
+            © 2026 VitalCare Medical Centre. All Rights Reserved.
+        </div>
+
+        <div class="footer-right">
+            Compassionate Care. Better Living.
+            <span class="footer-credit">
+                | Powered by
+                <a href="https://codebreaktechnologies.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Code-Break Technologies
+                </a>
+            </span>
+        </div>
+
+    </footer>
+
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

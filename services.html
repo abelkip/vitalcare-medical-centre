@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | VitalCare Medical Centre</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .services-page {
+            --deep: #07545A;
+            --darker: #04383D;
+            --green: #13858A;
+            --aqua: #DDEFEA;
+            --pale: #EDF6F3;
+            --gold: #C6A15B;
+            --text: #425F60;
+
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--pale);
+        }
+
+        .services-hero {
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            padding: 150px 8% 85px;
+            background:
+                linear-gradient(90deg, rgba(4, 45, 49, .92), rgba(4, 56, 61, .48)),
+                url('assets/images/doctor-consultation.jpg') center/cover no-repeat;
+        }
+
+        .services-hero-content {
+            max-width: 720px;
+            color: #fff;
+        }
+
+        .services-hero-content .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .services-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .services-hero p {
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 620px;
+            color: #E2F0ED;
+        }
+
+        .services-intro {
+            text-align: center;
+            max-width: 760px;
+            margin: auto;
+            padding: 75px 20px 45px;
+        }
+
+        .services-intro span {
+            color: var(--green);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .services-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            color: var(--deep);
+            margin: 13px 0;
+        }
+
+        .services-intro p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 25px 85px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: var(--aqua);
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid rgba(7, 84, 90, .12);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(4, 56, 61, .14);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--deep);
+            margin-bottom: 12px;
+        }
+
+        .service-content p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .service-cta {
+            background: var(--darker);
+            padding: 65px 20px;
+            text-align: center;
+            color: #E7F2EF;
+        }
+
+        .service-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 14px;
+        }
+
+        .service-cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+        }
+
+        .service-cta a {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--darker);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .service-cta a:hover {
+            background: #E0C27D;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-hero {
+                min-height: 400px;
+                padding: 130px 7% 65px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .service-card img {
+                height: 220px;
+            }
+
+            .services-intro {
+                padding-top: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="services-page">
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+            <img src="assets/images/VitalCare Medical Centre Logo.png"
+                 alt="VitalCare Medical Centre Logo">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="sideMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <!-- MENU OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ORIGINAL VITALCARE SIDE MENU -->
+    <nav class="side-menu" id="sideMenu">
+
+        <div class="menu-heading">
+
+            <div>
+                <span class="menu-label">NAVIGATION</span>
+                <h2>Explore VitalCare</h2>
+            </div>
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close navigation menu">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">
+                <span>01</span> Home
+            </a>
+
+            <a href="about.html">
+                <span>02</span> About Us
+            </a>
+
+            <a href="services.html" class="active">
+                <span>03</span> Our Services
+            </a>
+
+            <a href="departments.html">
+                <span>04</span> Departments
+            </a>
+
+            <a href="doctors.html">
+                <span>05</span> Our Doctors
+            </a>
+
+            <a href="appointments.html">
+                <span>06</span> Appointments
+            </a>
+
+            <a href="contact.html">
+                <span>07</span> Contact Us
+            </a>
+
+        </div>
+
+        <div class="menu-contact">
+            <p>WE ARE HERE FOR YOU</p>
+            <h3>Compassionate Care.<br>Better Living.</h3>
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="services-hero">
+
+        <div class="services-hero-content">
+
+            <div class="eyebrow">Healthcare at VitalCare</div>
+
+            <h1>Our Medical Services</h1>
+
+            <p>
+                We are committed to providing compassionate healthcare
+                through professional medical attention, modern facilities
+                and patient-centred services.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="services-intro">
+
+        <span>What We Offer</span>
+
+        <h2>Care That Puts You First</h2>
+
+        <p>
+            From consultations and diagnostic services to treatment and
+            ongoing patient care, our services are designed to support
+            your health and wellbeing at every stage.
+        </p>
+
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="services-grid">
+
+        <article class="service-card">
+
+            <img src="assets/images/doctor-consultation.jpg"
+                 alt="General medical consultation">
+
+            <div class="service-content">
+                <h3>General Consultation</h3>
+
+                <p>
+                    Medical consultations, health assessments and
+                    professional guidance to help patients understand
+                    and manage their health concerns.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/laboratory.jpg"
+                 alt="Medical laboratory services">
+
+            <div class="service-content">
+                <h3>Laboratory Services</h3>
+
+                <p>
+                    Diagnostic laboratory investigations to support
+                    medical assessment, diagnosis and treatment decisions.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/pharmacy.jpg"
+                 alt="Pharmacy services">
+
+            <div class="service-content">
+                <h3>Pharmacy Services</h3>
+
+                <p>
+                    Access to prescribed medications and professional
+                    guidance on the proper use of medicines.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/emergency.jpg"
+                 alt="Emergency medical care">
+
+            <div class="service-content">
+                <h3>Emergency Care</h3>
+
+                <p>
+                    Medical assessment and urgent attention for patients
+                    experiencing sudden illness or injury.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/ultrasound.jpg"
+                 alt="Ultrasound and medical imaging">
+
+            <div class="service-content">
+                <h3>Ultrasound & Imaging</h3>
+
+                <p>
+                    Diagnostic imaging services that assist healthcare
+                    professionals in assessing different medical conditions.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/patient-room.jpg"
+                 alt="Inpatient patient care">
+
+            <div class="service-content">
+                <h3>Inpatient Care</h3>
+
+                <p>
+                    Patient admission, monitoring and medical care
+                    for individuals who require continued attention.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/nurse.jpg"
+                 alt="Maternal and child healthcare">
+
+            <div class="service-content">
+                <h3>Maternal & Child Healthcare</h3>
+
+                <p>
+                    Healthcare support for mothers and children,
+                    including guidance and monitoring throughout
+                    important stages of development.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/theatre.jpg"
+                 alt="Surgical and theatre services">
+
+            <div class="service-content">
+                <h3>Surgical & Theatre Services</h3>
+
+                <p>
+                    Theatre-related medical care and surgical support
+                    where these services are available and appropriate.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="service-card">
+
+            <img src="assets/images/medical-team.jpg"
+                 alt="Preventive healthcare">
+
+            <div class="service-content">
+                <h3>Preventive Healthcare</h3>
+
+                <p>
+                    Health education, routine assessments and preventive
+                    guidance to encourage healthier living.
+                </p>
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="service-cta">
+
+        <h2>Your Health Matters</h2>
+
+        <p>
+            Take the next step towards better health. Get in touch with
+            VitalCare Medical Centre or arrange an appointment with
+            our healthcare team.
+        </p>
+
+        <a href="appointments.html">Book an Appointment</a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-left">
+            © 2026 VitalCare Medical Centre. All Rights Reserved.
+        </div>
+
+        <div class="footer-right">
+            Compassionate Care. Better Living.
+            <span class="footer-credit">
+                | Powered by
+                <a href="https://codebreaktechnologies.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Code-Break Technologies
+                </a>
+            </span>
+        </div>
+
+    </footer>
+
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>
